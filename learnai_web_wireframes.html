@@ -1,0 +1,517 @@
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.wrap{font-size:13px;color:var(--color-text-primary)}
+.nav-outer{border-bottom:0.5px solid var(--color-border-tertiary);padding:10px 16px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.nav-label{font-size:11px;color:var(--color-text-tertiary);padding:0 6px 0 10px;border-left:0.5px solid var(--color-border-tertiary)}
+.nav-label:first-child{border-left:none;padding-left:0}
+.nb{font-size:11px;padding:4px 10px;border:0.5px solid var(--color-border-secondary);border-radius:20px;background:var(--color-background-secondary);color:var(--color-text-secondary);cursor:pointer}
+.nb.on{background:#1D9E75;border-color:#1D9E75;color:#fff;font-weight:500}
+.screen{display:none;flex-direction:column;min-height:520px;background:var(--color-background-primary)}
+.screen.on{display:flex}
+.topnav{height:52px;border-bottom:0.5px solid var(--color-border-tertiary);display:flex;align-items:center;padding:0 28px;gap:20px}
+.logo{font-size:15px;font-weight:500;color:var(--color-text-primary);margin-right:auto}
+.tnl{font-size:13px;color:var(--color-text-secondary);cursor:pointer}
+.tnl.act{color:#1D9E75;font-weight:500}
+.tna{background:#1D9E75;color:#fff;border:none;border-radius:6px;padding:6px 14px;font-size:13px;font-weight:500;cursor:pointer}
+.tns{background:transparent;color:var(--color-text-primary);border:0.5px solid var(--color-border-secondary);border-radius:6px;padding:6px 14px;font-size:13px;cursor:pointer}
+.body{flex:1;padding:28px;display:flex;flex-direction:column;gap:16px}
+.body2{flex:1;display:flex;gap:0}
+.sidebar{width:220px;border-right:0.5px solid var(--color-border-tertiary);padding:20px 16px;display:flex;flex-direction:column;gap:4px;flex-shrink:0}
+.si{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;font-size:13px;color:var(--color-text-secondary);cursor:pointer}
+.si.act{background:#E1F5EE;color:#085041;font-weight:500}
+.si i{font-size:16px}
+.main{flex:1;padding:24px;display:flex;flex-direction:column;gap:16px;overflow:hidden}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:12px;padding:16px 18px}
+.card-s{background:var(--color-background-secondary);border-radius:8px;padding:14px 16px}
+.lbl{font-size:11px;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
+.field{border:0.5px solid var(--color-border-secondary);border-radius:8px;padding:9px 12px;font-size:13px;color:var(--color-text-secondary);background:var(--color-background-secondary);width:100%;margin-bottom:10px}
+.sel{border:0.5px solid var(--color-border-secondary);border-radius:8px;padding:9px 12px;font-size:13px;color:var(--color-text-secondary);background:var(--color-background-secondary);width:100%;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.btn-p{background:#1D9E75;color:#fff;border:none;border-radius:8px;padding:10px 20px;font-size:13px;font-weight:500;cursor:pointer}
+.btn-s{background:transparent;color:var(--color-text-primary);border:0.5px solid var(--color-border-secondary);border-radius:8px;padding:10px 20px;font-size:13px;cursor:pointer}
+.pill{display:inline-block;font-size:11px;padding:3px 10px;border-radius:20px;font-weight:500}
+.pteal{background:#E1F5EE;color:#085041}
+.pamber{background:#FAEEDA;color:#633806}
+.ppurple{background:#EEEDFE;color:#3C3489}
+.pcoral{background:#FAECE7;color:#712B13}
+.pgray{background:var(--color-background-secondary);color:var(--color-text-secondary)}
+.pbar{height:4px;background:var(--color-border-tertiary);border-radius:2px;overflow:hidden}
+.pfill{height:100%;background:#1D9E75;border-radius:2px}
+.div{height:0.5px;background:var(--color-border-tertiary);width:100%;margin:8px 0}
+.row{display:flex;align-items:center;gap:10px}
+.muted{font-size:13px;color:var(--color-text-secondary)}
+.small{font-size:12px;color:var(--color-text-tertiary)}
+.opt{border:0.5px solid var(--color-border-secondary);border-radius:8px;padding:10px 14px;font-size:13px;cursor:pointer;background:var(--color-background-primary);color:var(--color-text-primary);text-align:left;width:100%;display:flex;align-items:center;gap:10px}
+.opt.sel2{border-color:#1D9E75;background:#E1F5EE;color:#085041}
+.opt .radio{width:16px;height:16px;border-radius:50%;border:0.5px solid var(--color-border-secondary);flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.opt.sel2 .radio{border-color:#1D9E75;background:#1D9E75}
+.opt.sel2 .radio::after{content:'';width:6px;height:6px;border-radius:50%;background:#fff}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.stat{background:var(--color-background-secondary);border-radius:8px;padding:14px}
+.stat .n{font-size:22px;font-weight:500;color:var(--color-text-primary);margin-top:4px}
+.hero{background:#E1F5EE;border-radius:12px;padding:36px 32px;display:flex;flex-direction:column;gap:12px}
+</style>
+
+<div class="wrap">
+<h2 class="sr-only">LearnAI web application wireframes — 15 screens covering landing, signup, onboarding, course library, lesson, flashcards, quiz, practical task, course complete, certificate, learning history, and admin backend</h2>
+
+<div class="nav-outer">
+  <span class="nav-label">Public</span>
+  <button class="nb on" onclick="go(1)">Landing</button>
+  <button class="nb" onclick="go(2)">Sign up</button>
+  <button class="nb" onclick="go(3)">Sign in</button>
+  <span class="nav-label">Onboarding</span>
+  <button class="nb" onclick="go(4)">Q1 Trade</button>
+  <button class="nb" onclick="go(5)">Q2–5</button>
+  <button class="nb" onclick="go(6)">Level set</button>
+  <span class="nav-label">Learning</span>
+  <button class="nb" onclick="go(7)">Library</button>
+  <button class="nb" onclick="go(8)">Lesson</button>
+  <button class="nb" onclick="go(9)">Flashcards</button>
+  <button class="nb" onclick="go(10)">Quiz</button>
+  <button class="nb" onclick="go(11)">Task</button>
+  <button class="nb" onclick="go(12)">Complete</button>
+  <button class="nb" onclick="go(13)">Certificate</button>
+  <button class="nb" onclick="go(14)">History</button>
+  <span class="nav-label">Admin</span>
+  <button class="nb" onclick="go(15)">Dashboard</button>
+</div>
+
+<!-- S1: Landing -->
+<div class="screen on" id="s1">
+  <div class="topnav">
+    <span class="logo">LearnAI</span>
+    <span class="tnl">How it works</span>
+    <span class="tnl">Courses</span>
+    <button class="tns" onclick="go(3)">Sign in</button>
+    <button class="tna" onclick="go(2)">Get started free</button>
+  </div>
+  <div class="body" style="max-width:680px;align-self:center;width:100%;padding:40px 28px">
+    <div class="hero">
+      <div style="font-size:11px;font-weight:500;color:#0F6E56;text-transform:uppercase;letter-spacing:.06em">AI education for Nigeria's informal workforce</div>
+      <div style="font-size:26px;font-weight:500;color:#085041;line-height:1.4">Learn AI. Apply it to your trade.<br>Earn a certificate.</div>
+      <div style="font-size:14px;color:#0F6E56;line-height:1.7">Built for tailors, mechanics, food vendors and traders. Works on any phone. Courses generated for your specific trade.</div>
+      <div style="display:flex;gap:10px;margin-top:8px">
+        <button class="btn-p" onclick="go(2)" style="font-size:14px;padding:11px 24px">Start learning — it's free</button>
+        <button class="btn-s" style="font-size:14px;padding:11px 24px">See how it works</button>
+      </div>
+    </div>
+    <div class="grid3" style="margin-top:8px">
+      <div class="card"><i class="ti ti-tools" style="font-size:20px;color:#1D9E75;margin-bottom:8px;display:block"></i><div style="font-size:13px;font-weight:500;margin-bottom:4px">Trade-specific</div><div class="small" style="line-height:1.6">Every lesson built around your work — tailoring, mechanics, food, trading</div></div>
+      <div class="card"><i class="ti ti-brain" style="font-size:20px;color:#534AB7;margin-bottom:8px;display:block"></i><div style="font-size:13px;font-weight:500;margin-bottom:4px">AI-generated</div><div class="small" style="line-height:1.6">Courses built by AI agents, verified automatically before you see them</div></div>
+      <div class="card"><i class="ti ti-certificate" style="font-size:20px;color:#BA7517;margin-bottom:8px;display:block"></i><div style="font-size:13px;font-weight:500;margin-bottom:4px">Certified</div><div class="small" style="line-height:1.6">Complete a course and earn a shareable certificate with a verification link</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- S2: Sign up -->
+<div class="screen" id="s2">
+  <div class="topnav"><span class="logo">LearnAI</span><span class="muted" style="margin-left:auto;font-size:13px">Already have an account? <span style="color:#1D9E75;cursor:pointer" onclick="go(3)">Sign in</span></span></div>
+  <div class="body" style="max-width:440px;align-self:center;width:100%;padding:40px 28px">
+    <div style="font-size:20px;font-weight:500;margin-bottom:4px">Create your account</div>
+    <div class="muted" style="margin-bottom:24px">Free to start. No credit card needed.</div>
+    <div class="lbl">Full name</div>
+    <div class="field">Titi Adeyemi</div>
+    <div class="lbl">Email address</div>
+    <div class="field">titi@example.com</div>
+    <div class="lbl">Password</div>
+    <div class="field" style="display:flex;justify-content:space-between"><span>•••••••••</span><i class="ti ti-eye" style="color:var(--color-text-tertiary);font-size:15px"></i></div>
+    <button class="btn-p" style="width:100%;padding:12px;font-size:14px;margin-top:4px" onclick="go(4)">Create account</button>
+    <div class="small" style="text-align:center;margin-top:14px;line-height:1.6">By signing up you agree to our Terms of Use and Privacy Policy</div>
+  </div>
+</div>
+
+<!-- S3: Sign in -->
+<div class="screen" id="s3">
+  <div class="topnav"><span class="logo">LearnAI</span><span class="muted" style="margin-left:auto;font-size:13px">New here? <span style="color:#1D9E75;cursor:pointer" onclick="go(2)">Create an account</span></span></div>
+  <div class="body" style="max-width:440px;align-self:center;width:100%;padding:40px 28px">
+    <div style="font-size:20px;font-weight:500;margin-bottom:4px">Welcome back</div>
+    <div class="muted" style="margin-bottom:24px">Sign in to continue learning</div>
+    <div class="lbl">Email address</div>
+    <div class="field">titi@example.com</div>
+    <div class="lbl">Password</div>
+    <div class="field" style="display:flex;justify-content:space-between"><span>•••••••••</span><i class="ti ti-eye" style="color:var(--color-text-tertiary);font-size:15px"></i></div>
+    <div style="text-align:right;margin-bottom:14px"><span style="font-size:12px;color:#1D9E75;cursor:pointer">Forgot password?</span></div>
+    <button class="btn-p" style="width:100%;padding:12px;font-size:14px" onclick="go(7)">Sign in</button>
+  </div>
+</div>
+
+<!-- S4: Onboarding Q1 (trade) -->
+<div class="screen" id="s4">
+  <div class="topnav"><span class="logo">LearnAI</span><div style="margin-left:auto;display:flex;align-items:center;gap:10px"><span class="small">Step 1 of 6</span><div class="pbar" style="width:120px"><div class="pfill" style="width:16%"></div></div></div></div>
+  <div class="body" style="max-width:540px;align-self:center;width:100%;padding:40px 28px">
+    <div style="font-size:18px;font-weight:500;margin-bottom:6px">What kind of work do you do?</div>
+    <div class="muted" style="margin-bottom:20px">Your courses will be built specifically for your trade.</div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <button class="opt sel2"><div class="radio"></div>Tailor / fashion designer</button>
+      <button class="opt"><div class="radio"></div>Mechanic / auto technician</button>
+      <button class="opt"><div class="radio"></div>Food vendor / caterer</button>
+      <button class="opt"><div class="radio"></div>Shop owner / trader</button>
+      <button class="opt"><div class="radio"></div>Artisan / craftsperson</button>
+      <button class="opt"><div class="radio"></div>Other</button>
+    </div>
+    <div style="display:flex;justify-content:flex-end;margin-top:20px"><button class="btn-p" onclick="go(5)">Next <i class="ti ti-arrow-right" style="font-size:13px"></i></button></div>
+  </div>
+</div>
+
+<!-- S5: Onboarding Q2-5 -->
+<div class="screen" id="s5">
+  <div class="topnav"><span class="logo">LearnAI</span><div style="margin-left:auto;display:flex;align-items:center;gap:10px"><span class="small">Step 3 of 6</span><div class="pbar" style="width:120px"><div class="pfill" style="width:50%"></div></div></div></div>
+  <div class="body" style="max-width:540px;align-self:center;width:100%;padding:40px 28px">
+    <div style="font-size:18px;font-weight:500;margin-bottom:6px">How comfortable are you with apps and technology?</div>
+    <div class="muted" style="margin-bottom:20px">This helps us set the right starting point for you.</div>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:24px">
+      <button class="opt"><div class="radio"></div>I barely use a smartphone</button>
+      <button class="opt sel2"><div class="radio"></div>I use WhatsApp and social media daily</button>
+      <button class="opt"><div class="radio"></div>I use apps to manage parts of my work</button>
+      <button class="opt"><div class="radio"></div>I already use some digital tools confidently</button>
+    </div>
+    <div class="div"></div>
+    <div style="font-size:18px;font-weight:500;margin-bottom:6px;margin-top:20px">Have you ever used an AI tool like ChatGPT or Meta AI?</div>
+    <div class="muted" style="margin-bottom:16px">We will skip the basics if you already have experience.</div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <button class="opt"><div class="radio"></div>Never heard of them</button>
+      <button class="opt sel2"><div class="radio"></div>Heard of them but never tried</button>
+      <button class="opt"><div class="radio"></div>Tried once or twice</button>
+      <button class="opt"><div class="radio"></div>I use them sometimes</button>
+    </div>
+    <div style="display:flex;justify-content:space-between;margin-top:20px">
+      <button class="btn-s" onclick="go(4)"><i class="ti ti-arrow-left" style="font-size:13px"></i> Back</button>
+      <button class="btn-p" onclick="go(6)">Next <i class="ti ti-arrow-right" style="font-size:13px"></i></button>
+    </div>
+  </div>
+</div>
+
+<!-- S6: Level assigned -->
+<div class="screen" id="s6">
+  <div class="topnav"><span class="logo">LearnAI</span></div>
+  <div class="body" style="max-width:560px;align-self:center;width:100%;padding:40px 28px;align-items:center;text-align:center">
+    <div style="width:64px;height:64px;background:#E1F5EE;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px"><i class="ti ti-award" style="font-size:28px;color:#0F6E56"></i></div>
+    <div style="font-size:22px;font-weight:500;margin-bottom:8px">You're an Intermediate learner</div>
+    <div class="muted" style="line-height:1.7;margin-bottom:24px;max-width:400px">You're digitally active but new to AI. We've built a personalised learning path for your fashion business.</div>
+    <div class="card" style="width:100%;text-align:left;margin-bottom:20px">
+      <div class="lbl">Your learning path — 3 courses</div>
+      <div style="display:flex;flex-direction:column;gap:12px;margin-top:8px">
+        <div class="row"><div style="width:28px;height:28px;background:#E1F5EE;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:#0F6E56;flex-shrink:0">1</div><div><div style="font-size:13px;font-weight:500">Introduction to AI</div><div class="small">5 lessons · 5 flashcards · 5 quiz questions · 1 task · certificate</div></div><span class="pill pteal" style="margin-left:auto">Unlocked</span></div>
+        <div class="row"><div style="width:28px;height:28px;background:var(--color-background-secondary);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--color-text-tertiary);flex-shrink:0">2</div><div><div style="font-size:13px;color:var(--color-text-secondary)">AI in Your Trade</div><div class="small">Unlocks after course 1</div></div><span class="pill pamber" style="margin-left:auto">Locked</span></div>
+        <div class="row"><div style="width:28px;height:28px;background:var(--color-background-secondary);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--color-text-tertiary);flex-shrink:0">3</div><div><div style="font-size:13px;color:var(--color-text-secondary)">AI Tools You Can Use Today</div><div class="small">Unlocks after course 2</div></div><span class="pill pamber" style="margin-left:auto">Locked</span></div>
+      </div>
+    </div>
+    <button class="btn-p" style="font-size:14px;padding:12px 32px" onclick="go(7)">Start my first course</button>
+  </div>
+</div>
+
+<!-- S7: Course library -->
+<div class="screen" id="s7">
+  <div class="topnav"><span class="logo">LearnAI</span><span class="tnl act">My courses</span><span class="tnl" onclick="go(14)">History</span><div style="width:32px;height:32px;border-radius:50%;background:#E1F5EE;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:#0F6E56;margin-left:auto;cursor:pointer">TA</div></div>
+  <div class="body" style="max-width:900px;align-self:center;width:100%;padding:28px">
+    <div class="card-s" style="margin-bottom:8px">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <div><div style="font-size:14px;font-weight:500">Continue learning</div><div class="small" style="margin-top:2px">Introduction to AI · Lesson 2 of 5</div></div>
+        <button class="btn-p" onclick="go(8)">Resume lesson</button>
+      </div>
+      <div class="pbar" style="margin-top:12px"><div class="pfill" style="width:40%"></div></div>
+      <div class="small" style="margin-top:4px">40% complete</div>
+    </div>
+    <div class="div"></div>
+    <div style="font-size:15px;font-weight:500;margin-bottom:14px">Your courses</div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div class="card" style="cursor:pointer" onclick="go(8)">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:10px">
+          <div><div style="font-size:14px;font-weight:500;margin-bottom:2px">Introduction to AI</div><div class="small">Understand what AI is and how to use it safely in your business</div></div>
+          <span class="pill pteal">In progress</span>
+        </div>
+        <div style="display:flex;gap:16px;margin-bottom:10px">
+          <span class="small"><i class="ti ti-book" style="font-size:13px;vertical-align:-1px"></i> 5 lessons</span>
+          <span class="small"><i class="ti ti-cards" style="font-size:13px;vertical-align:-1px"></i> 5 flashcards</span>
+          <span class="small"><i class="ti ti-check" style="font-size:13px;vertical-align:-1px"></i> Quiz</span>
+          <span class="small"><i class="ti ti-certificate" style="font-size:13px;vertical-align:-1px"></i> Certificate</span>
+        </div>
+        <div class="pbar"><div class="pfill" style="width:40%"></div></div>
+      </div>
+      <div class="card" style="opacity:.6">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:8px"><div><div style="font-size:14px;font-weight:500;margin-bottom:2px">AI in Your Trade</div><div class="small">AI applied specifically to fashion design and tailoring</div></div><span class="pill pamber">Locked</span></div>
+        <div class="small">Complete course 1 to unlock</div>
+      </div>
+      <div class="card" style="opacity:.6">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:8px"><div><div style="font-size:14px;font-weight:500;margin-bottom:2px">AI Tools You Can Use Today</div><div class="small">A practical walkthrough of free AI tools for your business</div></div><span class="pill pamber">Locked</span></div>
+        <div class="small">Complete course 2 to unlock</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- S8: Lesson -->
+<div class="screen" id="s8">
+  <div class="topnav">
+    <span style="cursor:pointer;color:var(--color-text-secondary);font-size:13px" onclick="go(7)"><i class="ti ti-arrow-left" style="font-size:15px;vertical-align:-2px"></i> My courses</span>
+    <div style="margin:0 auto;text-align:center"><div style="font-size:13px;font-weight:500">Introduction to AI</div><div class="small">Lesson 2 of 5</div></div>
+    <div class="pbar" style="width:160px;margin-left:auto"><div class="pfill" style="width:40%"></div></div>
+  </div>
+  <div class="body2">
+    <div class="sidebar">
+      <div class="lbl">Course lessons</div>
+      <div class="si"><i class="ti ti-check" style="color:#1D9E75"></i><span style="color:var(--color-text-tertiary);text-decoration:line-through;font-size:12px">What is AI?</span></div>
+      <div class="si act"><i class="ti ti-player-play"></i>AI in your daily life</div>
+      <div class="si"><i class="ti ti-lock" style="font-size:14px"></i>How AI is changing work</div>
+      <div class="si"><i class="ti ti-lock" style="font-size:14px"></i>Safe use of AI</div>
+      <div class="si"><i class="ti ti-lock" style="font-size:14px"></i>Case study: Lagos tailor</div>
+      <div class="div"></div>
+      <div class="si"><i class="ti ti-cards"></i>Flashcards</div>
+      <div class="si"><i class="ti ti-help-circle"></i>Quiz</div>
+      <div class="si"><i class="ti ti-pencil"></i>Practical task</div>
+    </div>
+    <div class="main">
+      <div style="font-size:18px;font-weight:500;line-height:1.5">Where does AI already exist in your daily life?</div>
+      <div class="muted" style="line-height:1.8">You have been using AI without knowing it. When Instagram suggests who to follow, when Google Maps reroutes you, or when your phone autocorrects a message — that is AI working quietly in the background.</div>
+      <div class="card-s">
+        <div style="font-size:11px;font-weight:500;color:#0F6E56;text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px">Nigerian example</div>
+        <div class="muted" style="font-size:13px;line-height:1.7">When Jumia or Konga suggests products after you browse, their AI is studying your habits. A tailor in Yaba can use the same technology to recommend styles to clients based on their past orders.</div>
+      </div>
+      <div class="div"></div>
+      <div style="font-size:13px;font-weight:500">Key takeaway</div>
+      <div class="muted" style="font-size:13px;line-height:1.7">AI is already part of how you shop, communicate, and navigate. Your job is to start directing it intentionally for your business.</div>
+      <div style="display:flex;justify-content:flex-end;margin-top:auto">
+        <button class="btn-p" onclick="go(9)">Next: Flashcards <i class="ti ti-arrow-right" style="font-size:13px"></i></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- S9: Flashcards -->
+<div class="screen" id="s9">
+  <div class="topnav">
+    <span style="cursor:pointer;color:var(--color-text-secondary);font-size:13px" onclick="go(8)"><i class="ti ti-arrow-left" style="font-size:15px;vertical-align:-2px"></i> Back to lesson</span>
+    <div style="margin:0 auto;text-align:center"><div style="font-size:13px;font-weight:500">Flashcard review</div><div class="small">Card 3 of 5</div></div>
+    <div style="width:120px;text-align:right"><div class="pbar" style="width:100%"><div class="pfill" style="width:60%"></div></div></div>
+  </div>
+  <div class="body" style="max-width:600px;align-self:center;width:100%;padding:32px 28px;align-items:center">
+    <div class="small" style="text-align:center;margin-bottom:16px">Click the card to reveal the answer</div>
+    <div class="card" style="width:100%;min-height:240px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:16px;padding:32px;cursor:pointer">
+      <span class="pill ppurple">Question</span>
+      <div style="font-size:17px;font-weight:500;line-height:1.5">What is machine learning?</div>
+      <div class="div" style="width:60%"></div>
+      <div class="muted" style="line-height:1.7">A type of AI where the system learns patterns from data instead of being manually programmed with specific rules.</div>
+    </div>
+    <div style="display:flex;gap:12px;width:100%;margin-top:16px">
+      <button class="btn-s" style="flex:1"><i class="ti ti-x" style="color:#E24B4A;vertical-align:-1px"></i> Still learning</button>
+      <button class="btn-p" style="flex:1" onclick="go(10)"><i class="ti ti-check" style="vertical-align:-1px"></i> Got it</button>
+    </div>
+    <div style="display:flex;gap:6px;justify-content:center;margin-top:16px">
+      <div style="width:8px;height:8px;border-radius:50%;background:#1D9E75"></div>
+      <div style="width:8px;height:8px;border-radius:50%;background:#1D9E75"></div>
+      <div style="width:8px;height:8px;border-radius:50%;background:#1D9E75"></div>
+      <div style="width:8px;height:8px;border-radius:50%;background:var(--color-border-secondary)"></div>
+      <div style="width:8px;height:8px;border-radius:50%;background:var(--color-border-secondary)"></div>
+    </div>
+  </div>
+</div>
+
+<!-- S10: Quiz -->
+<div class="screen" id="s10">
+  <div class="topnav">
+    <span style="cursor:pointer;color:var(--color-text-secondary);font-size:13px" onclick="go(9)"><i class="ti ti-arrow-left" style="font-size:15px;vertical-align:-2px"></i> Back</span>
+    <div style="margin:0 auto;text-align:center"><div style="font-size:13px;font-weight:500">End-of-course quiz</div><div class="small">Question 3 of 5</div></div>
+    <div class="pbar" style="width:120px"><div class="pfill" style="width:60%"></div></div>
+  </div>
+  <div class="body" style="max-width:620px;align-self:center;width:100%;padding:32px 28px">
+    <div style="font-size:16px;font-weight:500;line-height:1.6;margin-bottom:20px">A fashion vendor uses Meta AI to reply to customer enquiries automatically. This is an example of:</div>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px">
+      <button class="opt"><div class="radio"></div>Robotics and automation</button>
+      <button class="opt sel2"><div class="radio"></div>AI automation in small business<i class="ti ti-check" style="color:#0F6E56;margin-left:auto"></i></button>
+      <button class="opt" style="border-color:#E24B4A;background:#FCEBEB;color:#501313"><div class="radio" style="border-color:#E24B4A"></div>Hacking a customer's phone<i class="ti ti-x" style="color:#E24B4A;margin-left:auto"></i></button>
+      <button class="opt"><div class="radio"></div>Internet of Things</button>
+    </div>
+    <div class="card-s" style="background:#E1F5EE;margin-bottom:20px">
+      <div style="font-size:13px;color:#085041;line-height:1.7"><i class="ti ti-check" style="color:#1D9E75"></i> Correct. AI automation handles repetitive tasks like customer replies, freeing you to focus on design and client relationships.</div>
+    </div>
+    <div style="display:flex;justify-content:flex-end"><button class="btn-p" onclick="go(11)">Next question <i class="ti ti-arrow-right" style="font-size:13px"></i></button></div>
+  </div>
+</div>
+
+<!-- S11: Practical task -->
+<div class="screen" id="s11">
+  <div class="topnav">
+    <span style="cursor:pointer;color:var(--color-text-secondary);font-size:13px" onclick="go(10)"><i class="ti ti-arrow-left" style="font-size:15px;vertical-align:-2px"></i> Back to quiz</span>
+    <div style="margin:0 auto;text-align:center"><div style="font-size:13px;font-weight:500">Practical task</div><div class="small">Introduction to AI</div></div>
+    <span class="pill pamber">Required to earn certificate</span>
+  </div>
+  <div class="body" style="max-width:640px;align-self:center;width:100%;padding:32px 28px">
+    <div class="card-s" style="margin-bottom:16px">
+      <div style="font-size:13px;font-weight:500;margin-bottom:6px">Your assignment</div>
+      <div class="muted" style="font-size:13px;line-height:1.7">Use ChatGPT or Meta AI to write a professional follow-up message to a customer who has not collected their order in 2 weeks. Paste your AI-generated result below and tell us which tool you used.</div>
+    </div>
+    <div class="lbl">Paste your AI-generated message here</div>
+    <textarea class="field" style="min-height:130px;resize:vertical;line-height:1.7;font-family:inherit">Hello [Customer name], I hope you're doing well. I wanted to reach out because your order has been ready for collection at our studio for 2 weeks now. Please let us know when you'd like to pick it up, or if you'd prefer we arrange delivery for you...</textarea>
+    <div class="lbl">Which AI tool did you use?</div>
+    <div class="sel">ChatGPT <i class="ti ti-chevron-down" style="font-size:14px;color:var(--color-text-tertiary)"></i></div>
+    <div class="lbl">What did you learn from doing this? (optional)</div>
+    <textarea class="field" style="min-height:70px;resize:vertical;font-family:inherit" placeholder="Share what you noticed or found useful..."></textarea>
+    <div style="display:flex;justify-content:flex-end;margin-top:4px"><button class="btn-p" onclick="go(12)" style="padding:11px 28px">Submit assignment <i class="ti ti-arrow-right" style="font-size:13px"></i></button></div>
+  </div>
+</div>
+
+<!-- S12: Course complete -->
+<div class="screen" id="s12">
+  <div class="topnav"><span class="logo">LearnAI</span></div>
+  <div class="body" style="max-width:560px;align-self:center;width:100%;padding:40px 28px;align-items:center;text-align:center">
+    <div style="width:72px;height:72px;background:#E1F5EE;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px"><i class="ti ti-trophy" style="font-size:32px;color:#1D9E75"></i></div>
+    <div style="font-size:22px;font-weight:500;margin-bottom:6px">Course complete!</div>
+    <div class="muted" style="margin-bottom:24px">Introduction to AI · Your certificate is ready</div>
+    <div class="card" style="width:100%;text-align:left;margin-bottom:16px">
+      <div class="row" style="justify-content:space-between;padding:6px 0"><span class="muted">Quiz score</span><span style="font-weight:500;color:#1D9E75">4 / 5 — 80%</span></div>
+      <div class="div"></div>
+      <div class="row" style="justify-content:space-between;padding:6px 0"><span class="muted">Flashcards reviewed</span><span style="font-weight:500">5 / 5</span></div>
+      <div class="div"></div>
+      <div class="row" style="justify-content:space-between;padding:6px 0"><span class="muted">Practical task</span><span class="pill pteal">Submitted</span></div>
+      <div class="div"></div>
+      <div class="row" style="justify-content:space-between;padding:6px 0"><span class="muted">Certificate</span><span class="pill pteal">Generated</span></div>
+    </div>
+    <div class="card-s" style="width:100%;text-align:left;margin-bottom:20px">
+      <div style="font-size:12px;font-weight:500;margin-bottom:4px">Now unlocked</div>
+      <div class="muted" style="font-size:13px">AI in Your Trade — built specifically for fashion designers</div>
+    </div>
+    <div style="display:flex;gap:10px;width:100%">
+      <button class="btn-s" style="flex:1" onclick="go(13)"><i class="ti ti-certificate"></i> View certificate</button>
+      <button class="btn-p" style="flex:1" onclick="go(7)">Start next course</button>
+    </div>
+  </div>
+</div>
+
+<!-- S13: Certificate -->
+<div class="screen" id="s13">
+  <div class="topnav"><span class="logo">LearnAI</span><div style="margin-left:auto;display:flex;gap:8px"><button class="btn-s"><i class="ti ti-download" style="font-size:14px"></i> Download PNG</button><button class="tna"><i class="ti ti-share" style="font-size:14px"></i> Share link</button></div></div>
+  <div class="body" style="max-width:640px;align-self:center;width:100%;padding:32px 28px;align-items:center">
+    <div class="card" style="width:100%;padding:36px;text-align:center;border:1px solid #9FE1CB">
+      <div style="font-size:11px;color:#1D9E75;text-transform:uppercase;letter-spacing:.08em;font-weight:500;margin-bottom:8px">LearnAI</div>
+      <div style="font-size:11px;color:var(--color-text-tertiary);margin-bottom:20px">Certificate of completion</div>
+      <div style="font-size:11px;color:var(--color-text-tertiary);margin-bottom:6px">This certifies that</div>
+      <div style="font-size:22px;font-weight:500;margin-bottom:6px">Titi Adeyemi</div>
+      <div class="muted" style="margin-bottom:8px;font-size:13px">has successfully completed</div>
+      <div style="font-size:16px;font-weight:500;color:#0F6E56;margin-bottom:20px">Introduction to AI</div>
+      <div style="display:flex;justify-content:center;gap:32px;margin-bottom:20px">
+        <div style="text-align:center"><div class="small">Quiz score</div><div style="font-size:15px;font-weight:500">80%</div></div>
+        <div style="text-align:center"><div class="small">Issued</div><div style="font-size:15px;font-weight:500">18 May 2026</div></div>
+      </div>
+      <div class="div"></div>
+      <div style="margin-top:14px"><div class="small" style="margin-bottom:4px">Verification ID</div><div style="font-size:12px;font-family:monospace;color:var(--color-text-secondary)">LNAI-2026-TT-4892-INTRO</div></div>
+    </div>
+    <div class="card-s" style="width:100%;margin-top:12px">
+      <div class="row" style="justify-content:space-between"><div><div style="font-size:13px;font-weight:500">Shareable link</div><div style="font-size:12px;color:#1D9E75;font-family:monospace;margin-top:2px">learnai.ng/cert/LNAI-2026-TT-4892</div></div><button class="btn-s" style="padding:6px 12px;font-size:12px"><i class="ti ti-copy" style="font-size:13px"></i> Copy</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- S14: Learning history -->
+<div class="screen" id="s14">
+  <div class="topnav"><span class="logo">LearnAI</span><span class="tnl" onclick="go(7)">My courses</span><span class="tnl act">History</span><div style="width:32px;height:32px;border-radius:50%;background:#E1F5EE;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:#0F6E56;margin-left:auto;cursor:pointer">TA</div></div>
+  <div class="body" style="max-width:900px;align-self:center;width:100%;padding:28px">
+    <div style="font-size:16px;font-weight:500;margin-bottom:16px">Learning history</div>
+    <div class="grid4" style="margin-bottom:20px">
+      <div class="stat"><div class="lbl">Lessons done</div><div class="n">12</div></div>
+      <div class="stat"><div class="lbl">Quiz average</div><div class="n" style="color:#1D9E75">78%</div></div>
+      <div class="stat"><div class="lbl">Day streak</div><div class="n">4</div></div>
+      <div class="stat"><div class="lbl">Certificates</div><div class="n">1</div></div>
+    </div>
+    <div style="font-size:13px;font-weight:500;margin-bottom:12px">Course progress</div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+          <div><div style="font-size:13px;font-weight:500">Introduction to AI</div><div class="small" style="margin-top:2px">Completed 18 May 2026 · 5 lessons · Quiz 80%</div></div>
+          <div style="display:flex;gap:8px;align-items:center"><span class="pill pteal">Complete</span><button class="btn-s" style="padding:5px 12px;font-size:12px" onclick="go(13)"><i class="ti ti-certificate" style="font-size:13px"></i> View cert</button></div>
+        </div>
+        <div class="pbar"><div class="pfill" style="width:100%"></div></div>
+      </div>
+      <div class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+          <div><div style="font-size:13px;font-weight:500">AI in Your Trade</div><div class="small" style="margin-top:2px">2 of 5 lessons complete · Quiz not taken yet</div></div>
+          <span class="pill pamber">40% done</span>
+        </div>
+        <div class="pbar"><div class="pfill" style="width:40%"></div></div>
+      </div>
+      <div class="card" style="opacity:.65">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <div><div style="font-size:13px;font-weight:500">AI Tools You Can Use Today</div><div class="small" style="margin-top:2px">Unlocks after AI in Your Trade</div></div>
+          <span class="pill pgray">Locked</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- S15: Admin dashboard -->
+<div class="screen" id="s15">
+  <div class="topnav"><span class="logo" style="color:#534AB7">LearnAI Admin</span><span class="tnl act">Dashboard</span><span class="tnl">Courses</span><span class="tnl">Knowledge base</span><span class="tnl">Users</span><span class="tnl">Settings</span><div style="width:32px;height:32px;border-radius:50%;background:#EEEDFE;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:#534AB7;margin-left:auto;cursor:pointer">AD</div></div>
+  <div class="body2">
+    <div class="sidebar" style="width:200px">
+      <div class="si act"><i class="ti ti-chart-bar"></i>Overview</div>
+      <div class="si"><i class="ti ti-robot"></i>Agent pipeline</div>
+      <div class="si"><i class="ti ti-alert-triangle"></i>Flagged content</div>
+      <div class="si"><i class="ti ti-database"></i>Knowledge base</div>
+      <div class="si"><i class="ti ti-users"></i>Users</div>
+      <div class="si"><i class="ti ti-settings"></i>Settings</div>
+    </div>
+    <div class="main">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
+        <div style="font-size:15px;font-weight:500">Operations overview</div>
+        <button class="btn-s" style="font-size:12px;padding:6px 12px"><i class="ti ti-refresh" style="font-size:13px"></i> Refresh</button>
+      </div>
+      <div class="grid4">
+        <div class="stat"><div class="lbl">MAU</div><div class="n">38</div><div class="small" style="margin-top:4px">Target: 50</div></div>
+        <div class="stat"><div class="lbl">Completion rate</div><div class="n" style="color:#1D9E75">44%</div><div class="small" style="margin-top:4px;color:#1D9E75">Above 40% target</div></div>
+        <div class="stat"><div class="lbl">Quiz pass rate</div><div class="n" style="color:#E24B4A">58%</div><div class="small" style="margin-top:4px;color:#E24B4A">Below 65% target</div></div>
+        <div class="stat"><div class="lbl">Certificates</div><div class="n">14</div><div class="small" style="margin-top:4px">This month</div></div>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><div style="font-size:13px;font-weight:500">Agent pipeline status</div><span class="pill pteal">Live</span></div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div class="row" style="justify-content:space-between"><span class="muted">Courses generating</span><span style="font-weight:500;font-size:13px">2</span></div>
+            <div class="div"></div>
+            <div class="row" style="justify-content:space-between"><span class="muted">Verification in progress</span><span style="font-weight:500;font-size:13px">1</span></div>
+            <div class="div"></div>
+            <div class="row" style="justify-content:space-between"><span class="muted">Live courses</span><span style="font-weight:500;font-size:13px">3</span></div>
+            <div class="div"></div>
+            <div class="row" style="justify-content:space-between"><span class="muted">Failed — needs review</span><span class="pill pcoral">1</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><div style="font-size:13px;font-weight:500">Flagged content</div><span class="pill pcoral">2 flags</span></div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div style="padding:10px;border:0.5px solid #F5C4B3;border-radius:8px;background:#FAECE7">
+              <div style="font-size:12px;font-weight:500;color:#712B13;margin-bottom:2px"><i class="ti ti-alert-triangle" style="font-size:13px"></i> AI in Your Trade — Lesson 3</div>
+              <div style="font-size:12px;color:#993C1D">Quiz pass rate: 42% — below 65% threshold</div>
+              <div style="font-size:12px;color:#993C1D;margin-top:2px">Operations Agent: re-generation triggered</div>
+            </div>
+            <div style="padding:10px;border:0.5px solid #F5C4B3;border-radius:8px;background:#FAECE7">
+              <div style="font-size:12px;font-weight:500;color:#712B13;margin-bottom:2px"><i class="ti ti-alert-triangle" style="font-size:13px"></i> AI in Your Trade — Lesson 4</div>
+              <div style="font-size:12px;color:#993C1D">Drop-off rate: 61% — above 50% threshold</div>
+              <div style="font-size:12px;color:#993C1D;margin-top:2px">Awaiting brief inspection</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div style="font-size:13px;font-weight:500;margin-bottom:12px">Re-engagement activity</div>
+        <div class="grid4">
+          <div><div class="lbl">Notifications sent today</div><div style="font-size:16px;font-weight:500;margin-top:4px">12</div></div>
+          <div><div class="lbl">Returned after notification</div><div style="font-size:16px;font-weight:500;color:#1D9E75;margin-top:4px">5 / 12</div></div>
+          <div><div class="lbl">Avg time to return</div><div style="font-size:16px;font-weight:500;margin-top:4px">4.2 hrs</div></div>
+          <div><div class="lbl">Drop-offs flagged</div><div style="font-size:16px;font-weight:500;margin-top:4px">7</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+<script>
+function go(n){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
+  document.getElementById('s'+n).classList.add('on');
+  document.querySelectorAll('.nb')[n-1].classList.add('on');
+}
+</script>
